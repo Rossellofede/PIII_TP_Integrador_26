@@ -14,39 +14,41 @@ const productos = [
     { id: 12, nombre: "Volkswagen Golf GTI", imagen: "assets/nobles-y-deportivos/volkswagen-golf.png", categoria: "nobles", precio: 65000, activo: true}
 
 ];
-console.log(productos);
 
-const activos = productos.filter(auto => auto.activo === true);
-console.log(activos);
-const premiumActivos = productos.filter(auto => auto.activo === true && auto.categoria === "premium");
-console.log(premiumActivos);
-const nombres = productos.map(auto => auto.nombre);
-console.log(nombres)
-const id7 = productos.find(auto => auto.id === 7);
-console.log(id7);
 
-const carrito = [
-    { id: 1, cantidad: 2 },
-    { id: 8, cantidad: 1 }
-];
+// ===== PANTALLA: mostrar los autos en el HTML =====
+const contenedor = document.getElementById("contenedor-productos");
 
-const item = carrito[0];
-const auto = productos.find(p => p.id === item.id);
-const subtotal = auto.precio * item.cantidad;
-console.log(subtotal);
+function mostrarProductos(categoria) {
+    contenedor.innerHTML = "";
 
-let total = 0;
+    const filtrados = productos.filter(auto => auto.activo === true && auto.categoria === categoria);
 
-carrito.forEach(item => {
-    const auto = productos.find(p => p.id === item.id);
-    total = total + auto.precio * item.cantidad;
+    filtrados.forEach(auto => {
+        contenedor.innerHTML += `
+            <article class="card">
+                <div class="card-img">
+                    <img src="${auto.imagen}" alt="${auto.nombre}">
+                </div>
+                <div class="card-info">
+                    <h3>${auto.nombre}</h3>
+                    <p class="card-precio">USD ${auto.precio}</p>
+                </div>
+            </article>
+        `;
+    });
+}
+
+// ===== BOTONES DE CATEGORÍA =====
+const btnPremium = document.getElementById("btn-premium");
+btnPremium.addEventListener("click", () => {
+    mostrarProductos("premium");
 });
 
-console.log(total);
+const btnNobles = document.getElementById("btn-nobles");
+btnNobles.addEventListener("click", () => {
+    mostrarProductos("nobles");
+});
 
-const totalReduce = carrito.reduce((acumulado, item) => {
-    const auto = productos.find(p => p.id ===  item.id);
-    return acumulado + auto.precio * item.cantidad;
-}, 0);
-
-console.log(totalReduce);
+// ===== AL CARGAR LA PÁGINA =====
+mostrarProductos("premium");
