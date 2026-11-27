@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supercars Olivos | Ticket</title>
+    <link rel="icon" type="image/png" href="assets/icono.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-logo">
+            <img src="assets/icono.png" alt="Logo de Supercars Olivos">
+            <span>Supercars Olivos</span>
+        </div>
+        <p>Federico Rossello</p>
+    </header>
+
+    <main class="seccion">
+        <div class="contenedor">
+            <h2>Supercars Olivos</h2>
+            <p id="ticket-cliente"></p>
+            <p id="ticket-fecha"></p>
+
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Auto</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-ticket"></tbody>
+            </table>
+
+            <p id="total-ticket" class="card-precio"></p>
+
+            <div class="portada-botones">
+                <button id="btn-salir" class="btn-primario">Salir</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/datos.js"></script>
+    <script src="js/ticket.js"></script>
+</body>
+</html>

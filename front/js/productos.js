@@ -1,4 +1,14 @@
 
+// ===== PROTECCIÓN: sin nombre no se pueden ver los productos =====
+const nombre = localStorage.getItem("nombre");
+
+if (!nombre) {
+    window.location.href = "index.html";
+}
+const saludo = document.getElementById("saludo");
+saludo.textContent = `Hola, ${nombre}, elegí tu auto`;
+
+
 // ===== PANTALLA: mostrar los autos en el HTML =====
 const contenedor = document.getElementById("contenedor-productos");
 

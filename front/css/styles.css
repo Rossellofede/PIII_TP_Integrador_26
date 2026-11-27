@@ -610,3 +610,16 @@ ul, ol {
         flex-direction: column;
     }
 }
+
+dialog {
+    margin: auto;
+    padding: 2rem;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    color: var(--plata-clara);
+    background-color: var(--azul-marino);
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);   /* el fondo oscurecido */
+}

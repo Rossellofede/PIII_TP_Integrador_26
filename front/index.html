@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supercars Olivos | Bienvenida</title>
+    <link rel="icon" type="image/png" href="assets/icono.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-logo">
+            <img src="assets/icono.png" alt="Logo de Supercars Olivos">
+            <span>Supercars Olivos</span>
+        </div>
+        <p>Federico Rossello</p>
+    </header>
+
+    <main class="portada">
+        <div class="portada-capa">
+            <div class="contenedor">
+                <p class="etiqueta">Autoservicio</p>
+                <h1>Bienvenido a Supercars Olivos</h1>
+
+                <form id="form-bienvenida" class="formulario">
+                    <div class="campo campo-completo">
+                        <label for="nombre">¿Cómo te llamás?</label>
+                        <input type="text" id="nombre" placeholder="Tu nombre">
+                    </div>
+                    <p id="error-nombre"></p>
+                    <button type="submit" class="btn-primario">Continuar</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/bienvenida.js"></script>
+</body>
+</html>
