@@ -286,6 +286,17 @@ ul, ol {
     align-items: center;
     gap: 1rem;
     padding: 1.25rem;
+    flex-wrap: wrap;          /* NUEVO: si no entra, pasa a la fila de abajo */
+}
+
+.card-acciones {
+    display: flex;
+    gap: 0.75rem;
+    width: 100%;              /* ocupa toda la fila, así baja sí o sí */
+}
+
+.card-acciones button {
+    flex: 1;                  /* los dos botones se reparten el ancho por igual */
 }
 
 .card-info h3 {
